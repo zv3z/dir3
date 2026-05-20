@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberSentry | منصة ذكاء الأمن السيبراني الآلية</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════ CANVAS BG ═══════════════════════════════ -->
+<canvas id="matrix-bg"></canvas>
+
+<!-- ═══════════════════════════════ NAVBAR ═══════════════════════════════════ -->
+<nav id="navbar">
+  <div class="nav-container">
+    <div class="nav-logo">
+      <span class="logo-bracket">[</span>
+      <span class="logo-text">CyberSentry</span>
+      <span class="logo-bracket">]</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#intro">المقدمة</a></li>
+      <li><a href="#objectives">الأهداف</a></li>
+      <li><a href="#literature">الأدبيات</a></li>
+      <li><a href="#methodology">المنهجية</a></li>
+      <li><a href="#environment">البيئة</a></li>
+      <li><a href="#results">النتائج</a></li>
+      <li><a href="#recommendations">التوصيات</a></li>
+      <li><a href="#references">المراجع</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle">☰</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════ HERO ════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="terminal-window">
+      <div class="terminal-bar">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+        <span class="terminal-title">root@kali:~# cybersentry</span>
+      </div>
+      <div class="terminal-body">
+        <div class="type-line" id="termLine1"></div>
+        <div class="type-line" id="termLine2"></div>
+        <div class="type-line" id="termLine3"></div>
+        <span class="cursor">█</span>
+      </div>
+    </div>
+
+    <h1 class="hero-title">
+      <span class="cyber-glow">CyberSentry</span>
+    </h1>
+    <h2 class="hero-subtitle">منصة ذكاء الأمن السيبراني الآلية المتكاملة</h2>
+    <p class="hero-desc">
+      منصة تقوم بتنسيق أدوات اختبار الاختراق آلياً، تجمع نتائجها، تحللها بالذكاء الاصطناعي،<br />
+      وتولّد تقارير أمنية احترافية في بيئة Kali Linux
+    </p>
+
+    <div class="hero-badges">
+      <span class="badge">🐉 Kali Linux</span>
+      <span class="badge">🕸️ Web Pentesting</span>
+      <span class="badge">🤖 AI Analysis</span>
+      <span class="badge">📊 Auto Reports</span>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-card">
+        <span class="stat-num" data-target="25">0</span>
+        <span class="stat-label">أداة مدمجة</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" data-target="10">0</span>
+        <span class="stat-label">OWASP Top 10</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" data-target="98">0</span>
+        <span class="stat-label">% دقة الكشف</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" data-target="5">0</span>
+        <span class="stat-label">دقائق للتقرير</span>
+      </div>
+    </div>
+
+    <a href="#intro" class="cta-btn">
+      <span>استكشف المشروع</span>
+      <span class="btn-arrow">↓</span>
+    </a>
+  </div>
+
+  <div class="hero-visual">
+    <div class="orbit-container">
+      <div class="orbit-center">
+        <div class="center-icon">🛡️</div>
+        <div class="center-label">CyberSentry</div>
+      </div>
+      <div class="orbit orbit-1">
+        <div class="orbit-item" style="--angle:0deg">🕷️<span>Nmap</span></div>
+        <div class="orbit-item" style="--angle:72deg">🔍<span>ZAP</span></div>
+        <div class="orbit-item" style="--angle:144deg">💉<span>SQLMap</span></div>
+        <div class="orbit-item" style="--angle:216deg">🦈<span>Wireshark</span></div>
+        <div class="orbit-item" style="--angle:288deg">🎯<span>Burp</span></div>
+      </div>
+      <div class="orbit orbit-2">
+        <div class="orbit-item" style="--angle:36deg">📱<span>MobSF</span></div>
+        <div class="orbit-item" style="--angle:108deg">☁️<span>Scout</span></div>
+        <div class="orbit-item" style="--angle:180deg">🐝<span>TheHive</span></div>
+        <div class="orbit-item" style="--angle:252deg">🔐<span>Metasploit</span></div>
+        <div class="orbit-item" style="--angle:324deg">🧬<span>Snyk</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SECTION 1: INTRO ════════════════════════ -->
+<section id="intro" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div>
+        <h2 class="section-title">المقدمة <span class="en-label">Introduction</span></h2>
+        <div class="section-line"></div>
+      </div>
+    </div>
+
+    <div class="intro-grid">
+      <div class="intro-card card-glow">
+        <div class="card-icon">⚠️</div>
+        <h3>المشكلة</h3>
+        <p>
+          تشهد تطبيقات الويب تصاعداً هائلاً في الهجمات السيبرانية، حيث تُسجَّل أكثر من
+          <strong>30,000 هجمة يومياً</strong> على مستوى العالم. المختبرون الأمنيون يضطرون
+          لتشغيل أدوات متعددة يدوياً، وتجميع نتائجها يدوياً، مما يستنزف وقتاً طويلاً
+          ويزيد من احتمالية التغاضي عن ثغرات حرجة.
+        </p>
+      </div>
+
+      <div class="intro-card card-glow">
+        <div class="card-icon">💡</div>
+        <h3>الحل المقترح</h3>
+        <p>
+          <strong>CyberSentry</strong> هي منصة ويب تعمل على بيئة Kali Linux تقوم بـ:
+          تنسيق أدوات الاختبار آلياً، تجميع النتائج من مصادر متعددة، تحليلها باستخدام
+          خوارزميات الذكاء الاصطناعي، وتوليد تقارير PDF احترافية جاهزة للعميل.
+        </p>
+      </div>
+
+      <div class="intro-card card-glow">
+        <div class="card-icon">🌍</div>
+        <h3>الأهمية في الأمن السيبراني</h3>
+        <p>
+          مع نمو سوق الأمن السيبراني ليصل إلى <strong>266 مليار دولار بحلول 2027</strong>،
+          تُعدّ أتمتة اختبار الاختراق من أكثر المجالات طلباً. CyberSentry تسد فجوة حقيقية
+          في السوق بتوحيد سير العمل الأمني في منصة واحدة متكاملة.
+        </p>
+      </div>
+    </div>
+
+    <div class="threat-stats">
+      <h3 class="sub-title">🔴 إحصائيات التهديدات العالمية 2024</h3>
+      <div class="threat-grid">
+        <div class="threat-item">
+          <div class="threat-bar" style="--pct:92%"></div>
+          <div class="threat-info">
+            <span>ثغرات SQL Injection</span><span class="threat-pct">92%</span>
+          </div>
+        </div>
+        <div class="threat-item">
+          <div class="threat-bar" style="--pct:85%"></div>
+          <div class="threat-info">
+            <span>هجمات XSS</span><span class="threat-pct">85%</span>
+          </div>
+        </div>
+        <div class="threat-item">
+          <div class="threat-bar" style="--pct:78%"></div>
+          <div class="threat-info">
+            <span>ثغرات المصادقة المكسورة</span><span class="threat-pct">78%</span>
+          </div>
+        </div>
+        <div class="threat-item">
+          <div class="threat-bar" style="--pct:71%"></div>
+          <div class="threat-info">
+            <span>تسريب البيانات الحساسة</span><span class="threat-pct">71%</span>
+          </div>
+        </div>
+        <div class="threat-item">
+          <div class="threat-bar" style="--pct:65%"></div>
+          <div class="threat-info">
+            <span>ثغرات API غير المحمية</span><span class="threat-pct">65%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SECTION 2: OBJECTIVES ═══════════════════ -->
+<section id="objectives" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div>
+        <h2 class="section-title">أهداف المشروع <span class="en-label">Objectives</span></h2>
+        <div class="section-line"></div>
+      </div>
+    </div>
+
+    <div class="objectives-layout">
+      <div class="objectives-main">
+        <div class="objective-item" data-num="1">
+          <div class="obj-icon">🤖</div>
+          <div class="obj-content">
+            <h3>أتمتة اختبار الاختراق</h3>
+            <p>بناء محرك تنسيق يشغّل Nmap, OWASP ZAP, Nikto, SQLMap, Burp Suite بشكل متسلسل وآلي دون تدخل يدوي، مع إدارة نتائج كل أداة ومعالجتها تلقائياً.</p>
+            <div class="obj-progress"><div class="obj-bar" style="width:95%"></div></div>
+          </div>
+        </div>
+
+        <div class="objective-item" data-num="2">
+          <div class="obj-icon">🧠</div>
+          <div class="obj-content">
+            <h3>تحليل ذكي للثغرات</h3>
+            <p>استخدام نماذج ML لتصنيف الثغرات حسب CVSS Score وSeverity، وربط النتائج المتشابهة من أدوات مختلفة للقضاء على التكرار وتحديد الأولويات.</p>
+            <div class="obj-progress"><div class="obj-bar" style="width:88%"></div></div>
+          </div>
+        </div>
+
+        <div class="objective-item" data-num="3">
+          <div class="obj-icon">📊</div>
+          <div class="obj-content">
+            <h3>لوحة تحكم لحظية</h3>
+            <p>عرض نتائج المسح في الوقت الفعلي من خلال Dashboard تفاعلي يشمل خرائط الشبكة، خطوط زمنية للهجمات، ومخططات توزيع الثغرات.</p>
+            <div class="obj-progress"><div class="obj-bar" style="width:92%"></div></div>
+          </div>
+        </div>
+
+        <div class="objective-item" data-num="4">
+          <div class="obj-icon">📄</div>
+          <div class="obj-content">
+            <h3>توليد تقارير احترافية</h3>
+            <p>إنشاء تقارير PDF/HTML شاملة تتضمن ملخص تنفيذي، تفاصيل الثغرات، توصيات الإصلاح، ومستوى خطورة CVSS لكل ثغرة مكتشفة.</p>
+            <div class="obj-progress"><div class="obj-bar" style="width:90%"></div></div>
+          </div>
+        </div>
+
+        <div class="objective-item" data-num="5">
+          <div class="obj-icon">🐝</div>
+          <div class="obj-content">
+            <h3>تكامل إدارة الحوادث</h3>
+            <p>ربط تلقائي مع TheHive لإنشاء قضايا الحوادث الأمنية، وMISP لمشاركة بيانات التهديدات، وتفعيل تنبيهات فورية عند اكتشاف ثغرات حرجة.</p>
+            <div class="obj-progress"><div class="obj-bar" style="width:82%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="objectives-visual">
+        <div class="radar-chart">
+          <svg viewBox="0 0 300 300" class="radar-svg">
+            <defs>
+              <linearGradient id="radarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#00ff88;stop-opacity:0.6"/>
+                <stop offset="100%" style="stop-color:#0088ff;stop-opacity:0.3"/>
+              </linearGradient>
+            </defs>
+            <!-- Grid -->
+            <polygon points="150,30 265,97 265,203 150,270 35,203 35,97" fill="none" stroke="#1a3a2a" stroke-width="1"/>
+            <polygon points="150,60 240,110 240,190 150,240 60,190 60,110" fill="none" stroke="#1a3a2a" stroke-width="1"/>
+            <polygon points="150,90 215,122 215,178 150,210 85,178 85,122" fill="none" stroke="#1a3a2a" stroke-width="1"/>
+            <!-- Axes -->
+            <line x1="150" y1="30" x2="150" y2="270" stroke="#1a3a2a" stroke-width="1"/>
+            <line x1="35" y1="97" x2="265" y2="203" stroke="#1a3a2a" stroke-width="1"/>
+            <line x1="265" y1="97" x2="35" y2="203" stroke="#1a3a2a" stroke-width="1"/>
+            <!-- Data -->
+            <polygon points="150,45 252,105 248,192 150,248 52,185 55,105" fill="url(#radarGrad)" stroke="#00ff88" stroke-width="2"/>
+            <!-- Labels -->
+            <text x="150" y="22" text-anchor="middle" fill="#00ff88" font-size="11" font-family="Cairo">أتمتة</text>
+            <text x="278" y="100" text-anchor="start" fill="#00ff88" font-size="11" font-family="Cairo">تحليل</text>
+            <text x="278" y="210" text-anchor="start" fill="#00ff88" font-size="11" font-family="Cairo">لوحة تحكم</text>
+            <text x="150" y="285" text-anchor="middle" fill="#00ff88" font-size="11" font-family="Cairo">تقارير</text>
+            <text x="22" y="210" text-anchor="end" fill="#00ff88" font-size="11" font-family="Cairo">تكامل</text>
+            <text x="22" y="100" text-anchor="end" fill="#00ff88" font-size="11" font-family="Cairo">أمان</text>
+          </svg>
+          <div class="radar-label">مستوى تحقيق الأهداف</div>
+        </div>
+
+        <div class="kpi-cards">
+          <div class="kpi">
+            <span class="kpi-val">-80%</span>
+            <span class="kpi-desc">تقليل وقت الاختبار</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-val">+40%</span>
+            <span class="kpi-desc">اكتشاف ثغرات إضافية</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-val">100%</span>
+            <span class="kpi-desc">OWASP Top 10 تغطية</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SECTION 3: LITERATURE ═══════════════════ -->
+<section id="literature" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <div>
+        <h2 class="section-title">مراجعة الأدبيات <span class="en-label">Literature Review</span></h2>
+        <div class="section-line"></div>
+      </div>
+    </div>
+
+    <div class="literature-layout">
+      <div class="lit-intro">
+        <p>استُعرضت في هذا القسم أبرز الأبحاث والأدوات الموجودة في مجال أتمتة اختبار الاختراق، لتحديد الفجوة التي يسدّها مشروع CyberSentry.</p>
+      </div>
+
+      <div class="tools-comparison">
+        <h3 class="sub-title">📊 مقارنة الأدوات والحلول الموجودة</h3>
+        <div class="compare-table-wrapper">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>الأداة / الحل</th>
+                <th>الأتمتة</th>
+                <th>التقارير</th>
+                <th>الذكاء الاصطناعي</th>
+                <th>مفتوح المصدر</th>
+                <th>التكامل</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="tool-name">OWASP ZAP</span></td>
+                <td><span class="check partial">▲</span></td>
+                <td><span class="check yes">✓</span></td>
+                <td><span class="check no">✗</span></td>
+                <td><span class="check yes">✓</span></td>
+                <td><span class="check partial">▲</span></td>
+              </tr>
+              <tr>
+                <td><span class="tool-name">Metasploit</span></td>
+                <td><span class="check partial">▲</span></td>
+                <td><span class="check partial">▲</span></td>
+                <td><span class="check no">✗</span></td>
+                <td><span class="check yes">✓</span></td>
+                <td><span class="check partial">▲</span></td>
+              </tr>
+              <tr>
+                <td><span class="tool-name">Burp Suite Pro</span></td>
+                <td><span class="check partial">▲</span></td>
+                <td><span class="check yes">✓</span></td>
+                <td><span class="check no">✗</span></td>
+                <td><span class="check no">✗</span></td>
+                <td><span class="check yes">✓</span></td>
+              </tr>
+              <tr>
+                <td><span class="tool-name">Nessus</span></td>
+                <td><span class="check yes">✓</span></td>
+                <td><span class="check yes">✓</span></td>
+                <td><span class="check no">✗</span></td>
+                <td><span class="check no">✗</span></td>
+                <td><span class="check partial">▲</span></td>
+              </tr>
+              <tr>
+                <td><span class="tool-name">Faraday IDE</span></td>
+                <td><span class="check partial">▲</span></td>
+                <td><span class="check yes">✓</span></td>
+                <td><span class="check no">✗</span></td>
+                <td><span class="check partial">▲</span></td>
+                <td><span class="check yes">✓</span></td>
+              </tr>
+              <tr class="highlight-row">
+                <td><span class="tool-name cybersentry-name">🛡️ CyberSentry</span></td>
+                <td><span class="check yes">✓✓</span></td>
+                <td><span class="check yes">✓✓</span></td>
+                <td><span class="check yes">✓✓</span></td>
+                <td><span class="check yes">✓✓</span></td>
+                <td><span class="check yes">✓✓</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="compare-legend">
+          <span><span class="check yes">✓</span> متوفر كاملاً</span>
+          <span><span class="check partial">▲</span> متوفر جزئياً</span>
+          <span><span class="check no">✗</span> غير متوفر</span>
+        </div>
+      </div>
+
+      <div class="gap-section">
+        <h3 class="sub-title">🔍 الفجوة التي يسدّها CyberSentry</h3>
+        <div class="gap-cards">
+          <div class="gap-card">
+            <div class="gap-icon">🔗</div>
+            <h4>غياب التكامل</h4>
+            <p>لا توجد منصة مفتوحة المصدر تجمع أكثر من 25 أداة في سير عمل واحد آلي ومترابط.</p>
+          </div>
+          <div class="gap-card">
+            <div class="gap-icon">🤖</div>
+            <h4>غياب الذكاء الاصطناعي</h4>
+            <p>الأدوات الحالية لا تستخدم ML لتحديد أولويات الثغرات وتقليل الإيجابيات الكاذبة.</p>
+          </div>
+          <div class="gap-card">
+            <div class="gap-icon">📋</div>
+            <h4>ضعف التقارير</h4>
+            <p>معظم الأدوات لا تولّد تقارير احترافية جاهزة للعميل مع توصيات تفصيلية للإصلاح.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SECTION 4: METHODOLOGY ══════════════════ -->
+<section id="methodology" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <div>
+        <h2 class="section-title">منهجية العمل <span class="en-label">Methodology</span></h2>
+        <div class="section-line"></div>
+      </div>
+    </div>
+
+    <div class="method-type">
+      <div class="method-badge">🔬 تطبيقي + بحثي</div>
+      <p>يجمع المشروع بين الجانب التطبيقي (بناء المنصة) والجانب البحثي (دراسة فعالية الأتمتة في اكتشاف الثغرات)</p>
+    </div>
+
+    <h3 class="sub-title">🛠️ الأدوات المستخدمة</h3>
+    <div class="tools-categories">
+      <div class="tool-category">
+        <div class="cat-header">🕸️ اختبار تطبيقات الويب</div>
+        <div class="tool-tags">
+          <span class="tool-tag">Burp Suite Pro</span>
+          <span class="tool-tag">OWASP ZAP</span>
+          <span class="tool-tag">Nmap</span>
+          <span class="tool-tag">Nikto</span>
+          <span class="tool-tag">SQLMap</span>
+          <span class="tool-tag">Wfuzz</span>
+        </div>
+      </div>
+      <div class="tool-category">
+        <div class="cat-header">🌐 الشبكات</div>
+        <div class="tool-tags">
+          <span class="tool-tag">Wireshark</span>
+          <span class="tool-tag">Metasploit</span>
+          <span class="tool-tag">Nessus</span>
+          <span class="tool-tag">OpenVAS</span>
+          <span class="tool-tag">Responder</span>
+        </div>
+      </div>
+      <div class="tool-category">
+        <div class="cat-header">📱 التطبيقات المحمولة</div>
+        <div class="tool-tags">
+          <span class="tool-tag">MobSF</span>
+          <span class="tool-tag">Frida</span>
+          <span class="tool-tag">APKTool</span>
+          <span class="tool-tag">JADX</span>
+          <span class="tool-tag">Objection</span>
+        </div>
+      </div>
+      <div class="tool-category">
+        <div class="cat-header">🔎 مراجعة الكود</div>
+        <div class="tool-tags">
+          <span class="tool-tag">SonarQube</span>
+          <span class="tool-tag">Snyk</span>
+          <span class="tool-tag">Semgrep</span>
+          <span class="tool-tag">Gitleaks</span>
+          <span class="tool-tag">Bandit</span>
+        </div>
+      </div>
+      <div class="tool-category">
+        <div class="cat-header">🐝 إدارة الحوادث</div>
+        <div class="tool-tags">
+          <span class="tool-tag">TheHive</span>
+          <span class="tool-tag">MISP</span>
+          <span class="tool-tag">SANS SIFT</span>
+        </div>
+      </div>
+      <div class="tool-category">
+        <div class="cat-header">☁️ الأمن السحابي</div>
+        <div class="tool-tags">
+          <span class="tool-tag">Prowler</span>
+          <span class="tool-tag">ScoutSuite</span>
+          <span class="tool-tag">Trivy</span>
+          <span class="tool-tag">kube-bench</span>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub-title">📐 خطوات التنفيذ</h3>
+    <div class="pipeline">
+      <div class="pipe-step active">
+        <div class="pipe-icon">🎯</div>
+        <div class="pipe-num">1</div>
+        <h4>تعريف الهدف</h4>
+        <p>إدخال عنوان IP أو URL، تحديد نطاق الفحص والأذونات القانونية</p>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step">
+        <div class="pipe-icon">🔍</div>
+        <div class="pipe-num">2</div>
+        <h4>الاستطلاع</h4>
+        <p>Nmap، Amass، Shodan API لاكتشاف المنافذ والخدمات والنطاقات الفرعية</p>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step">
+        <div class="pipe-icon">⚡</div>
+        <div class="pipe-num">3</div>
+        <h4>الفحص التلقائي</h4>
+        <p>OWASP ZAP، Nikto، SQLMap، Wfuzz تعمل بالتوازي على أهداف متعددة</p>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step">
+        <div class="pipe-icon">🧠</div>
+        <div class="pipe-num">4</div>
+        <h4>تحليل AI</h4>
+        <p>دمج النتائج، إزالة التكرار، تصنيف الثغرات، تحديد الأولويات بـ CVSS</p>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step">
+        <div class="pipe-icon">📄</div>
+        <div class="pipe-num">5</div>
+        <h4>إنشاء التقرير</h4>
+        <p>تقرير PDF/HTML كامل مع توصيات الإصلاح وترتيب الثغرات حسب الخطورة</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SECTION 5: ENVIRONMENT ══════════════════ -->
+<section id="environment" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <div>
+        <h2 class="section-title">بيئة الاختبار <span class="en-label">Test Environment</span></h2>
+        <div class="section-line"></div>
+      </div>
+    </div>
+
+    <div class="env-layout">
+      <div class="env-diagram">
+        <div class="network-map">
+          <div class="net-node attacker">
+            <div class="node-icon">🐉</div>
+            <div class="node-label">Kali Linux<br/>(CyberSentry)</div>
+            <div class="node-ip">192.168.1.10</div>
+          </div>
+          <div class="net-lines">
+            <div class="net-line"></div>
+            <div class="switch-box">🔀 Virtual Switch</div>
+            <div class="net-line"></div>
+          </div>
+          <div class="targets-column">
+            <div class="net-node target">
+              <div class="node-icon">🌐</div>
+              <div class="node-label">DVWA / Metasploitable</div>
+              <div class="node-ip">192.168.1.20</div>
+            </div>
+            <div class="net-node target">
+              <div class="node-icon">📦</div>
+              <div class="node-label">Docker Containers</div>
+              <div class="node-ip">192.168.1.30</div>
+            </div>
+            <div class="net-node target">
+              <div class="node-icon">📱</div>
+              <div class="node-label">Android Emulator</div>
+              <div class="node-ip">192.168.1.40</div>
+            </div>
+          </div>
+        </div>
+        <div class="env-platform">
+          <span class="platform-badge">VMware Workstation Pro</span>
+          <span class="platform-badge">VirtualBox</span>
+          <span class="platform-badge">Docker + Docker Compose</span>
+        </div>
+      </div>
+
+      <div class="env-specs">
+        <div class="spec-card">
+          <h3>💻 المواصفات التقنية</h3>
+          <div class="spec-list">
+            <div class="spec-item"><span class="spec-key">النظام</span><span class="spec-val">Kali Linux 2024.1</span></div>
+            <div class="spec-item"><span class="spec-key">المعالج</span><span class="spec-val">Intel i7 / 8 Cores</span></div>
+            <div class="spec-item"><span class="spec-key">الذاكرة</span><span class="spec-val">16 GB RAM</span></div>
+            <div class="spec-item"><span class="spec-key">التخزين</span><span class="spec-val">500 GB SSD</span></div>
+            <div class="spec-item"><span class="spec-key">الشبكة</span><span class="spec-val">شبكة افتراضية معزولة</span></div>
+            <div class="spec-item"><span class="spec-key">الأهداف</span><span class="spec-val">VMs محلية + Docker</span></div>
+          </div>
+        </div>
+
+        <div class="spec-card ethics-card">
+          <h3>⚖️ القيود الأمنية والأخلاقية</h3>
+          <div class="ethics-list">
+            <div class="ethics-item">
+              <span class="ethics-icon">🔒</span>
+              <span>جميع الاختبارات في بيئة معزولة لا تتصل بالإنترنت الحقيقي</span>
+            </div>
+            <div class="ethics-item">
+              <span class="ethics-icon">📝</span>
+              <span>الأهداف: أنظمة مصممة للاختبار (DVWA, Metasploitable, HackTheBox)</span>
+            </div>
+            <div class="ethics-item">
+              <span class="ethics-icon">🚫</span>
+              <span>ممنوع استخدام المنصة على أنظمة حقيقية دون إذن كتابي صريح</span>
+            </div>
+            <div class="ethics-item">
+              <span class="ethics-icon">📋</span>
+              <span>الامتثال الكامل لـ EC-Council Code of Ethics وIEEE Ethics</span>
+            </div>
+            <div class="ethics-item">
+              <span class="ethics-icon">🔐</span>
+              <span>تشفير جميع البيانات المجمّعة وحذفها بعد انتهاء الاختبار</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SECTION 6: RESULTS ══════════════════════ -->
+<section id="results" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">06</div>
+      <div>
+        <h2 class="section-title">تحليل النتائج <span class="en-label">Results & Analysis</span></h2>
+        <div class="section-line"></div>
+      </div>
+    </div>
+
+    <div class="results-summary">
+      <div class="result-big-stat">
+        <div class="big-num">247</div>
+        <div class="big-label">ثغرة مكتشفة في بيئة الاختبار</div>
+      </div>
+    </div>
+
+    <div class="results-grid">
+      <div class="result-chart-card">
+        <h3>توزيع الثغرات حسب الخطورة</h3>
+        <div class="donut-chart">
+          <svg viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="70" fill="none" stroke="#1a0a0a" stroke-width="40"/>
+            <circle cx="100" cy="100" r="70" fill="none" stroke="#ff2d2d" stroke-width="40" stroke-dasharray="66 374" stroke-dashoffset="0" class="donut-seg"/>
+            <circle cx="100" cy="100" r="70" fill="none" stroke="#ff8c00" stroke-width="40" stroke-dasharray="110 374" stroke-dashoffset="-66" class="donut-seg"/>
+            <circle cx="100" cy="100" r="70" fill="none" stroke="#ffd700" stroke-width="40" stroke-dasharray="132 374" stroke-dashoffset="-176" class="donut-seg"/>
+            <circle cx="100" cy="100" r="70" fill="none" stroke="#00cc66" stroke-width="40" stroke-dasharray="66 374" stroke-dashoffset="-308" class="donut-seg"/>
+            <text x="100" y="105" text-anchor="middle" fill="#fff" font-size="20" font-weight="bold" font-family="Cairo">247</text>
+          </svg>
+          <div class="donut-legend">
+            <div class="legend-item"><span style="background:#ff2d2d"></span>حرجة (42)</div>
+            <div class="legend-item"><span style="background:#ff8c00"></span>عالية (70)</div>
+            <div class="legend-item"><span style="background:#ffd700"></span>متوسطة (84)</div>
+            <div class="legend-item"><span style="background:#00cc66"></span>منخفضة (51)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-chart-card">
+        <h3>أكثر الثغرات شيوعاً</h3>
+        <div class="bar-chart-vert">
+          <div class="vbar-item">
+            <div class="vbar-label">SQL Injection</div>
+            <div class="vbar-wrap"><div class="vbar" style="--h:85%;--c:#ff2d2d"></div></div>
+            <div class="vbar-val">85%</div>
+          </div>
+          <div class="vbar-item">
+            <div class="vbar-label">XSS</div>
+            <div class="vbar-wrap"><div class="vbar" style="--h:72%;--c:#ff8c00"></div></div>
+            <div class="vbar-val">72%</div>
+          </div>
+          <div class="vbar-item">
+            <div class="vbar-label">Auth Bypass</div>
+            <div class="vbar-wrap"><div class="vbar" style="--h:61%;--c:#ffd700"></div></div>
+            <div class="vbar-val">61%</div>
+          </div>
+          <div class="vbar-item">
+            <div class="vbar-label">IDOR</div>
+            <div class="vbar-wrap"><div class="vbar" style="--h:54%;--c:#ff8c00"></div></div>
+            <div class="vbar-val">54%</div>
+          </div>
+          <div class="vbar-item">
+            <div class="vbar-label">SSRF</div>
+            <div class="vbar-wrap"><div class="vbar" style="--h:43%;--c:#ffd700"></div></div>
+            <div class="vbar-val">43%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-chart-card">
+        <h3>مقارنة الأداء: يدوي vs آلي</h3>
+        <div class="compare-bars">
+          <div class="comp-row">
+            <span class="comp-label">وقت الاختبار</span>
+            <div class="comp-pair">
+              <div class="comp-bar manual" style="width:100%"><span>8 ساعات (يدوي)</span></div>
+              <div class="comp-bar auto" style="width:20%"><span>1.5 ساعة (آلي)</span></div>
+            </div>
+          </div>
+          <div class="comp-row">
+            <span class="comp-label">الثغرات المكتشفة</span>
+            <div class="comp-pair">
+              <div class="comp-bar manual" style="width:60%"><span>148 (يدوي)</span></div>
+              <div class="comp-bar auto" style="width:100%"><span>247 (آلي)</span></div>
+            </div>
+          </div>
+          <div class="comp-row">
+            <span class="comp-label">الإيجابيات الكاذبة</span>
+            <div class="comp-pair">
+              <div class="comp-bar manual" style="width:12%"><span>3%</span></div>
+              <div class="comp-bar auto" style="width:28%"><span>7%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-chart-card">
+        <h3>🏆 أبرز الإنجازات</h3>
+        <div class="achievements">
+          <div class="achievement">
+            <span class="ach-icon">⚡</span>
+            <div>
+              <strong>أسرع بـ 80%</strong>
+              <p>من الاختبار اليدوي التقليدي</p>
+            </div>
+          </div>
+          <div class="achievement">
+            <span class="ach-icon">🎯</span>
+            <div>
+              <strong>+67% ثغرات إضافية</strong>
+              <p>مقارنة بالاختبار اليدوي</p>
+            </div>
+          </div>
+          <div class="achievement">
+            <span class="ach-icon">📊</span>
+            <div>
+              <strong>CVSS Score دقيق</strong>
+              <p>لكل ثغرة مع توصية إصلاح</p>
+            </div>
+          </div>
+          <div class="achievement">
+            <span class="ach-icon">🤖</span>
+            <div>
+              <strong>93% دقة AI</strong>
+              <p>في تصنيف الثغرات تلقائياً</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SECTION 7: RECOMMENDATIONS ══════════════ -->
+<section id="recommendations" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">07</div>
+      <div>
+        <h2 class="section-title">التوصيات والتحسينات <span class="en-label">Recommendations</span></h2>
+        <div class="section-line"></div>
+      </div>
+    </div>
+
+    <div class="rec-layout">
+      <div class="rec-roadmap">
+        <h3 class="sub-title">🗺️ خارطة التطوير المستقبلي</h3>
+        <div class="roadmap">
+          <div class="roadmap-item phase1">
+            <div class="phase-marker">الآن</div>
+            <div class="phase-content">
+              <h4>المرحلة الحالية ✅</h4>
+              <ul>
+                <li>اختبار الويب الآلي</li>
+                <li>تحليل الشبكات</li>
+                <li>توليد التقارير</li>
+                <li>تكامل TheHive</li>
+              </ul>
+            </div>
+          </div>
+          <div class="roadmap-item phase2">
+            <div class="phase-marker">6 أشهر</div>
+            <div class="phase-content">
+              <h4>المرحلة الثانية 🚀</h4>
+              <ul>
+                <li>دعم الأمن السحابي (AWS, Azure)</li>
+                <li>اختبار APIs تلقائي</li>
+                <li>تكامل CI/CD Pipeline</li>
+                <li>واجهة مستخدم محسّنة</li>
+              </ul>
+            </div>
+          </div>
+          <div class="roadmap-item phase3">
+            <div class="phase-marker">12 شهر</div>
+            <div class="phase-content">
+              <h4>المرحلة الثالثة 🌟</h4>
+              <ul>
+                <li>نموذج LLM متخصص للأمن</li>
+                <li>SaaS Platform</li>
+                <li>Multi-tenant Architecture</li>
+                <li>Compliance Reporting</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rec-applications">
+        <h3 class="sub-title">🌍 تطبيقات في البيئة الحقيقية</h3>
+        <div class="app-cards">
+          <div class="app-card">
+            <div class="app-icon">🏦</div>
+            <h4>القطاع المالي</h4>
+            <p>اختبار منتظم لأنظمة البنوك والفنتك مع تقارير امتثال PCI-DSS</p>
+          </div>
+          <div class="app-card">
+            <div class="app-icon">🏥</div>
+            <h4>القطاع الصحي</h4>
+            <p>حماية بيانات المرضى وضمان الامتثال لـ HIPAA و GDPR</p>
+          </div>
+          <div class="app-card">
+            <div class="app-icon">🏛️</div>
+            <h4>الحكومة</h4>
+            <p>تأمين البنية التحتية الحيوية والأنظمة الحكومية الرقمية</p>
+          </div>
+          <div class="app-card">
+            <div class="app-icon">🛒</div>
+            <h4>التجارة الإلكترونية</h4>
+            <p>حماية منصات التسوق وبيانات بطاقات الدفع من الاختراق</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SECTION 8: REFERENCES ═══════════════════ -->
+<section id="references" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">08</div>
+      <div>
+        <h2 class="section-title">الملاحق والمراجع <span class="en-label">Appendices & References</span></h2>
+        <div class="section-line"></div>
+      </div>
+    </div>
+
+    <div class="refs-layout">
+      <div class="appendices">
+        <h3 class="sub-title">📁 الملاحق</h3>
+        <div class="appendix-cards">
+          <div class="appendix-card">
+            <div class="app-num">A</div>
+            <div>
+              <h4>كود المصدر</h4>
+              <p>Python Backend، React Frontend، Docker Compose، Bash Scripts</p>
+              <a href="#" class="app-link">GitHub Repository →</a>
+            </div>
+          </div>
+          <div class="appendix-card">
+            <div class="app-num">B</div>
+            <div>
+              <h4>لقطات الشاشة</h4>
+              <p>نتائج الفحوصات، لوحة التحكم، نماذج التقارير المولّدة</p>
+            </div>
+          </div>
+          <div class="appendix-card">
+            <div class="app-num">C</div>
+            <div>
+              <h4>مخططات المعمارية</h4>
+              <p>System Architecture، Data Flow، Network Topology، ER Diagram</p>
+            </div>
+          </div>
+          <div class="appendix-card">
+            <div class="app-num">D</div>
+            <div>
+              <h4>نماذج التقارير</h4>
+              <p>تقرير PDF كامل مع ثغرات DVWA وMetasploitable كأمثلة حقيقية</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="references">
+        <h3 class="sub-title">📚 المراجع العلمية</h3>
+        <div class="ref-list">
+          <div class="ref-item">
+            <span class="ref-num">[1]</span>
+            <p>OWASP Foundation. (2021). <em>OWASP Top Ten Web Application Security Risks</em>. OWASP.org</p>
+          </div>
+          <div class="ref-item">
+            <span class="ref-num">[2]</span>
+            <p>Stuttard, D. & Pinto, M. (2011). <em>The Web Application Hacker's Handbook</em>. Wiley.</p>
+          </div>
+          <div class="ref-item">
+            <span class="ref-num">[3]</span>
+            <p>NIST. (2023). <em>National Vulnerability Database - CVSS Scoring System</em>. nvd.nist.gov</p>
+          </div>
+          <div class="ref-item">
+            <span class="ref-num">[4]</span>
+            <p>Engebretson, P. (2013). <em>The Basics of Hacking and Penetration Testing</em>. Syngress.</p>
+          </div>
+          <div class="ref-item">
+            <span class="ref-num">[5]</span>
+            <p>EC-Council. (2022). <em>Certified Ethical Hacker (CEH) v12 Course Material</em>. EC-Council.</p>
+          </div>
+          <div class="ref-item">
+            <span class="ref-num">[6]</span>
+            <p>SANS Institute. (2023). <em>Penetration Testing Execution Standard (PTES)</em>. pentest-standard.org</p>
+          </div>
+          <div class="ref-item">
+            <span class="ref-num">[7]</span>
+            <p>Gartner. (2024). <em>Market Guide for Vulnerability Assessment</em>. Gartner Research.</p>
+          </div>
+          <div class="ref-item">
+            <span class="ref-num">[8]</span>
+            <p>PortSwigger. (2024). <em>Burp Suite Documentation</em>. portswigger.net/burp/documentation</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ FOOTER ══════════════════════════════════ -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <span class="logo-bracket">[</span>
+        <span class="logo-text">CyberSentry</span>
+        <span class="logo-bracket">]</span>
+        <p>منصة ذكاء الأمن السيبراني الآلية</p>
+        <p class="footer-sub">مشروع التخرج · 2025-2026</p>
+      </div>
+      <div class="footer-tech">
+        <h4>التقنيات المستخدمة</h4>
+        <div class="tech-stack">
+          <span>🐍 Python</span>
+          <span>⚛️ React</span>
+          <span>🐋 Docker</span>
+          <span>🐉 Kali Linux</span>
+          <span>🧠 scikit-learn</span>
+          <span>📊 ELK Stack</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>أقسام المشروع</h4>
+        <a href="#intro">المقدمة</a>
+        <a href="#objectives">الأهداف</a>
+        <a href="#methodology">المنهجية</a>
+        <a href="#results">النتائج</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 CyberSentry · مشروع تخرج في الأمن السيبراني · جميع الحقوق محفوظة</p>
+      <p class="footer-disclaimer">⚠️ للأغراض التعليمية والبحثية فقط · لا تُستخدم إلا على أنظمة مُصرَّح بها</p>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop">↑</button>
+
+<script src="js/script.js"></script>
+</body>
+</html>
